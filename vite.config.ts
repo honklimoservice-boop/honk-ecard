@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     tanstackStart({ server: { entry: "server" } }),
     react(),
-    nitro({ preset: "node-server" }),
+    nitro({ preset: process.env.VERCEL === "1" ? "vercel" : "node-server" }),
   ],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
